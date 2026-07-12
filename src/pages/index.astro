@@ -25,7 +25,7 @@ const steps = [
     <div class="max-w-content mx-auto px-4 py-16 sm:py-24 grid gap-10 lg:grid-cols-[1.1fr_0.9fr] items-center">
       <div>
         <p class="eyebrow">Shopify development · US · UK · AU · CA</p>
-        <h1 class="tick-rule mt-4 text-4xl sm:text-5xl font-extrabold leading-[1.08]">
+        <h1 class="tick-rule mt-4 font-extrabold leading-[1.08]">
           Shopify stores built to sell — not just to look good
         </h1>
         <p class="mt-6 text-lg text-ink/75 max-w-prose">
@@ -42,7 +42,7 @@ const steps = [
       </div>
       <div class="hidden lg:block">
         <!-- Replace with a collage of 2–3 real store screenshots (WebP, lazy NOT needed above fold) -->
-        <div class="aspect-[4/3] rounded-md border border-line bg-white grid place-items-center text-ink/40 text-sm">
+        <div class="aspect-[4/3] rounded-md border border-line bg-secondary grid place-items-center text-ink/40 text-sm">
           Store screenshots go here
         </div>
       </div>
@@ -78,7 +78,7 @@ const steps = [
 
   <!-- SECTION 3 — Services grid (Tier 2 funnel) -->
   <section class="max-w-content mx-auto px-4 pb-4">
-    <h2 class="tick-rule display text-3xl font-extrabold">What I build</h2>
+    <h2 class="tick-rule display font-extrabold">What I build</h2>
     <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {hubs.map((hub) => (
         <ServiceCard title={hub.data.navLabel} hook={hub.data.heroHook} href={`/${hub.id}/`} />
@@ -88,12 +88,12 @@ const steps = [
 
   <!-- SECTION 4 — How it works -->
   <section class="max-w-content mx-auto px-4 py-20">
-    <h2 class="tick-rule display text-3xl font-extrabold">How it works</h2>
+    <h2 class="tick-rule display font-extrabold">How it works</h2>
     <ol class="mt-8 grid gap-8 sm:grid-cols-3">
       {steps.map((s) => (
         <li class="relative border-l-2 border-amber pl-5">
           <span class="eyebrow">Step {s.n}</span>
-          <h3 class="display font-bold text-lg mt-1">{s.t}</h3>
+          <h3 class="display font-bold mt-1">{s.t}</h3>
           <p class="mt-2 text-[0.95rem] text-ink/70">{s.d}</p>
         </li>
       ))}
@@ -101,9 +101,9 @@ const steps = [
   </section>
 
   <!-- SECTION 5 — Proof / portfolio teaser: replace with real case studies -->
-  <section class="border-y border-line bg-white">
+  <section class="border-y border-line bg-secondary">
     <div class="max-w-content mx-auto px-4 py-20">
-      <h2 class="tick-rule display text-3xl font-extrabold">Recent work</h2>
+      <h2 class="tick-rule display font-extrabold">Recent work</h2>
       <div class="mt-8 grid gap-5 sm:grid-cols-3">
         <!-- Duplicate this card per case study; link each to /portfolio/<case>/ -->
         <article class="border border-line rounded-md p-5">
@@ -132,11 +132,11 @@ const steps = [
 
   <!-- SECTION 7 — About-in-brief -->
   <section class="max-w-content mx-auto px-4 py-20 grid gap-8 sm:grid-cols-[auto_1fr] items-center">
-    <div class="w-32 h-32 rounded-full border-2 border-blueprint bg-white grid place-items-center text-ink/40 text-xs">
+    <div class="w-32 h-32 rounded-full border-2 border-blueprint bg-secondary grid place-items-center text-ink/40 text-xs">
       Photo
     </div>
     <div class="max-w-prose">
-      <h2 class="display text-2xl font-extrabold">Hi, I'm Monir.</h2>
+      <h2 class="display font-extrabold">Hi, I'm Monir.</h2>
       <p class="mt-3 text-ink/75">
         Shopify developer and designer for 6+ years. Also a mathematics
         professor — which is why your store's numbers matter to me as much as

@@ -14,7 +14,7 @@ const hubs = (await getCollection('hubs', ({ data }) => !data.draft))
       <ul class="hidden lg:flex items-center gap-6 text-[0.95rem] font-medium">
         <li class="relative group">
           <button class="hover:text-blueprint py-2" aria-expanded="false">Services ▾</button>
-          <ul class="absolute left-0 top-full hidden group-hover:block group-focus-within:block bg-white border border-line rounded shadow-lg min-w-64 py-2">
+          <ul class="absolute left-0 top-full hidden group-hover:block group-focus-within:block bg-secondary border border-line rounded shadow-lg min-w-64 py-2">
             {hubs.map((hub) => (
               <li>
                 <a class="block px-4 py-2 hover:bg-paper hover:text-blueprint" href={`/${hub.id}/`}>

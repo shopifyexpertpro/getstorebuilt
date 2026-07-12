@@ -8,13 +8,14 @@
    vernacular, engineered type, one amber signal color for actions.
    ================================================================ */
 :root {
-  --ink: #131b23;        /* near-black slate — body text */
-  --paper: #f7f8f6;      /* warm technical paper — page bg */
-  --blueprint: #0c5aa6;  /* drafting blue — links, headings, structure */
-  --blueprint-deep: #093f75;
-  --amber: #ffb300;      /* signal amber — CTAs only, nowhere else */
-  --line: #d7dde3;       /* hairline rules */
-  --grid: rgba(12, 90, 166, 0.07); /* faint blueprint grid */
+  --ink: #ffffff;         /* white — body text on dark bg */
+  --paper: #02090A;       /* primary — page bg */
+  --secondary: #061A1C;   /* secondary — cards, header/footer, elevated surfaces */
+  --blueprint: #34D399;   /* accent green — links, headings, structure */
+  --blueprint-deep: #1E9E75; /* darker accent green — hover state */
+  --amber: #1D895E;       /* button color — CTAs only */
+  --line: rgba(255, 255, 255, 0.12); /* hairline rules on dark bg */
+  --grid: rgba(29, 137, 94, 0.08); /* faint green grid */
 }
 
 @font-face {
@@ -28,14 +29,24 @@
   body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
       Helvetica, Arial, sans-serif; /* zero-download body text */
-    font-size: 1.0625rem;
-    line-height: 1.65;
+  }
+  p {
+    font-size: 18px;
+    line-height: 1.7em;
   }
   h1, h2, h3, .display {
     font-family: 'Archivo', -apple-system, sans-serif;
     letter-spacing: -0.015em;
     color: var(--ink);
     text-wrap: balance;
+  }
+  h1 { font-size: 58px; }
+  h2 { font-size: 45px; }
+  h3 { font-size: 35px; }
+  @media (max-width: 767px) {
+    p  { font-size: 16px; }
+    h2 { font-size: 32px; }
+    h3 { font-size: 34px; }
   }
   ::selection { background: var(--amber); color: var(--ink); }
   :focus-visible { outline: 3px solid var(--blueprint); outline-offset: 2px; }

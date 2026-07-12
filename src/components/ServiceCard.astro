@@ -4,9 +4,9 @@ const { title, hook, href } = Astro.props;
 ---
 
 <a href={href}
-   class="group block border border-line bg-white rounded-md p-6 transition
-          hover:border-blueprint hover:shadow-[0_6px_20px_rgba(12,90,166,0.10)]">
-  <h3 class="display font-bold text-lg group-hover:text-blueprint">{title}</h3>
+   class="group block border border-line bg-secondary rounded-md p-6 transition
+          hover:border-blueprint hover:shadow-[0_6px_20px_rgba(52,211,153,0.15)]">
+  <h3 class="display font-bold group-hover:text-blueprint">{title}</h3>
   <p class="mt-2 text-[0.95rem] text-ink/70">{hook}</p>
   <span class="mt-4 inline-block text-sm font-semibold text-blueprint">Learn more →</span>
 </a>

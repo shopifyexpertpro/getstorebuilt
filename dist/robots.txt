@@ -1,0 +1,6 @@
+# GetStoreBuilt.com — allow everything, point to sitemap.
+# (Learned from experience: never over-block in robots.txt)
+User-agent: *
+Allow: /
+
+Sitemap: https://getstorebuilt.com/sitemap-index.xml

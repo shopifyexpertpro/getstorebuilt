@@ -34,19 +34,19 @@ const serviceSchema = {
   </div>
 
   <article class="max-w-content mx-auto px-4 py-10">
-    <h1 class="tick-rule text-4xl font-extrabold max-w-3xl">{hub.data.title}</h1>
+    <h1 class="tick-rule font-extrabold max-w-3xl">{hub.data.title}</h1>
     <div class="prose-article mt-8 max-w-prose">
       <Content />
     </div>
 
     {services.length > 0 && (
       <section class="mt-14">
-        <h2 class="display text-2xl font-extrabold">Services in this area</h2>
+        <h2 class="display font-extrabold">Services in this area</h2>
         <ul class="mt-6 grid gap-4 sm:grid-cols-2">
           {services.map((s) => (
             <li>
               <a href={`/${hub.id}/${s.id.split('/').pop()}/`}
-                 class="block border border-line bg-white rounded-md p-5 hover:border-blueprint">
+                 class="block border border-line bg-secondary rounded-md p-5 hover:border-blueprint">
                 <span class="font-bold text-blueprint">{s.data.title}</span>
                 <p class="mt-1 text-sm text-ink/70">{s.data.description}</p>
               </a>
@@ -58,7 +58,7 @@ const serviceSchema = {
 
     {guides.length > 0 && (
       <section class="mt-14">
-        <h2 class="display text-2xl font-extrabold">Guides & answers</h2>
+        <h2 class="display font-extrabold">Guides & answers</h2>
         <ul class="mt-6 space-y-3 max-w-prose">
           {guides.map((g) => (
             <li>

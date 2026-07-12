@@ -6,6 +6,7 @@ export default {
       colors: {
         ink: 'var(--ink)',
         paper: 'var(--paper)',
+        secondary: 'var(--secondary)',
         blueprint: 'var(--blueprint)',
         'blueprint-deep': 'var(--blueprint-deep)',
         amber: 'var(--amber)',

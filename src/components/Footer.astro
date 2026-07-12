@@ -5,11 +5,11 @@ const hubs = (await getCollection('hubs', ({ data }) => !data.draft))
 const year = new Date().getFullYear();
 ---
 
-<footer class="bg-ink text-paper">
+<footer class="bg-secondary text-ink">
   <div class="max-w-content mx-auto px-4 py-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
     <div>
       <p class="display text-lg font-extrabold">GetStoreBuilt<span class="text-amber">.</span></p>
-      <p class="mt-3 text-sm text-paper/70 leading-relaxed">
+      <p class="mt-3 text-sm text-ink/70 leading-relaxed">
         Professional Shopify development for merchants in the United States,
         United Kingdom, Australia and Canada.
       </p>
@@ -18,29 +18,29 @@ const year = new Date().getFullYear();
       <p class="eyebrow !text-amber mb-3">Services</p>
       <ul class="space-y-2 text-sm">
         {hubs.map((hub) => (
-          <li><a class="text-paper/80 hover:text-amber" href={`/${hub.id}/`}>{hub.data.navLabel}</a></li>
+          <li><a class="text-ink/80 hover:text-amber" href={`/${hub.id}/`}>{hub.data.navLabel}</a></li>
         ))}
       </ul>
     </nav>
     <nav aria-label="Company">
       <p class="eyebrow !text-amber mb-3">Company</p>
       <ul class="space-y-2 text-sm">
-        <li><a class="text-paper/80 hover:text-amber" href="/about/">About</a></li>
-        <li><a class="text-paper/80 hover:text-amber" href="/portfolio/">Portfolio</a></li>
-        <li><a class="text-paper/80 hover:text-amber" href="/contact/">Get a quote</a></li>
-        <li><a class="text-paper/80 hover:text-amber" href="/free-shopify-store-audit/">Free store audit</a></li>
+        <li><a class="text-ink/80 hover:text-amber" href="/about/">About</a></li>
+        <li><a class="text-ink/80 hover:text-amber" href="/portfolio/">Portfolio</a></li>
+        <li><a class="text-ink/80 hover:text-amber" href="/contact/">Get a quote</a></li>
+        <li><a class="text-ink/80 hover:text-amber" href="/free-shopify-store-audit/">Free store audit</a></li>
       </ul>
     </nav>
     <nav aria-label="Legal">
       <p class="eyebrow !text-amber mb-3">Legal</p>
       <ul class="space-y-2 text-sm">
-        <li><a class="text-paper/80 hover:text-amber" href="/privacy-policy/">Privacy policy</a></li>
-        <li><a class="text-paper/80 hover:text-amber" href="/terms/">Terms</a></li>
+        <li><a class="text-ink/80 hover:text-amber" href="/privacy-policy/">Privacy policy</a></li>
+        <li><a class="text-ink/80 hover:text-amber" href="/terms/">Terms</a></li>
       </ul>
     </nav>
   </div>
-  <div class="border-t border-paper/15">
-    <p class="max-w-content mx-auto px-4 py-5 text-xs text-paper/50">
+  <div class="border-t border-ink/15">
+    <p class="max-w-content mx-auto px-4 py-5 text-xs text-ink/50 text-center">
       © {year} GetStoreBuilt. An independent development service — not affiliated
       with or endorsed by Shopify Inc.
     </p>
