@@ -1,0 +1,152 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import CTABand from '../components/CTABand.astro';
+import { getCollection } from 'astro:content';
+
+// Homepage features the 6 grid hubs (order 1-6 in frontmatter)
+const hubs = (await getCollection('hubs', ({ data }) => !data.draft))
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 6);
+
+const steps = [
+  { n: '1', t: 'Tell me about your store', d: 'Fill out a two-minute form. No calls required unless you want one.' },
+  { n: '2', t: 'Get a plan and a fixed quote', d: 'Clear scope, clear price, clear timeline. No hourly surprises.' },
+  { n: '3', t: 'Watch it get built', d: 'Progress updates at every milestone. You approve before anything goes live.' },
+];
+---
+
+<BaseLayout
+  title="GetStoreBuilt — Professional Shopify Development Services | US, UK, AU & Canada"
+  description="High-converting Shopify stores built by a professional developer with 6+ years of experience. Store setup, migration, custom themes, CRO and speed optimization for US, UK, AU and Canadian merchants."
+>
+  <!-- SECTION 1 — Hero -->
+  <section class="blueprint-grid border-b border-line">
+    <div class="max-w-content mx-auto px-4 py-16 sm:py-24 grid gap-10 lg:grid-cols-[1.1fr_0.9fr] items-center">
+      <div>
+        <p class="eyebrow">Shopify development · US · UK · AU · CA</p>
+        <h1 class="tick-rule mt-4 text-4xl sm:text-5xl font-extrabold leading-[1.08]">
+          Shopify stores built to sell — not just to look good
+        </h1>
+        <p class="mt-6 text-lg text-ink/75 max-w-prose">
+          Professional Shopify development by a specialist with 6+ years of
+          experience building for merchants across the US, UK, Australia and Canada.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a href="/free-shopify-store-audit/" class="btn-primary">Get a free store audit →</a>
+          <a href="/portfolio/" class="btn-ghost">See my work</a>
+        </div>
+        <p class="mt-6 text-sm text-ink/60">
+          ⭐ Fiverr Level 2 seller · 6+ years · Direct with the developer — no agency hand-offs
+        </p>
+      </div>
+      <div class="hidden lg:block">
+        <!-- Replace with a collage of 2–3 real store screenshots (WebP, lazy NOT needed above fold) -->
+        <div class="aspect-[4/3] rounded-md border border-line bg-white grid place-items-center text-ink/40 text-sm">
+          Store screenshots go here
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2 — VPP intro -->
+  <section class="max-w-prose mx-auto px-4 py-16 text-[1.1rem] leading-relaxed">
+    <p>
+      Most Shopify stores fail quietly. The design looks fine, the products are
+      good — but visitors leave without buying, and the owner never knows why.
+    </p>
+    <p class="mt-5">
+      I've spent 6+ years finding out why. As a professional Shopify developer
+      and designer, I've built, redesigned and optimized stores for brands
+      across the United States, United Kingdom, Australia and Canada — from
+      first-launch dropshipping stores to established brands doing six figures
+      a month.
+    </p>
+    <p class="mt-5">
+      GetStoreBuilt isn't an agency with account managers and hand-offs. You
+      work directly with the developer who writes your code, designs your pages
+      and answers your messages. Custom Liquid development, pixel-perfect Figma
+      conversions, landing pages engineered to convert — done properly, the
+      first time.
+    </p>
+    <p class="mt-5">
+      Whether you need a new store built, an old one rescued, or an
+      underperforming one turned into a selling machine — start with the
+      service that fits below.
+    </p>
+  </section>
+
+  <!-- SECTION 3 — Services grid (Tier 2 funnel) -->
+  <section class="max-w-content mx-auto px-4 pb-4">
+    <h2 class="tick-rule display text-3xl font-extrabold">What I build</h2>
+    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {hubs.map((hub) => (
+        <ServiceCard title={hub.data.navLabel} hook={hub.data.heroHook} href={`/${hub.id}/`} />
+      ))}
+    </div>
+  </section>
+
+  <!-- SECTION 4 — How it works -->
+  <section class="max-w-content mx-auto px-4 py-20">
+    <h2 class="tick-rule display text-3xl font-extrabold">How it works</h2>
+    <ol class="mt-8 grid gap-8 sm:grid-cols-3">
+      {steps.map((s) => (
+        <li class="relative border-l-2 border-amber pl-5">
+          <span class="eyebrow">Step {s.n}</span>
+          <h3 class="display font-bold text-lg mt-1">{s.t}</h3>
+          <p class="mt-2 text-[0.95rem] text-ink/70">{s.d}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- SECTION 5 — Proof / portfolio teaser: replace with real case studies -->
+  <section class="border-y border-line bg-white">
+    <div class="max-w-content mx-auto px-4 py-20">
+      <h2 class="tick-rule display text-3xl font-extrabold">Recent work</h2>
+      <div class="mt-8 grid gap-5 sm:grid-cols-3">
+        <!-- Duplicate this card per case study; link each to /portfolio/<case>/ -->
+        <article class="border border-line rounded-md p-5">
+          <p class="eyebrow">Supplement brand — US</p>
+          <p class="mt-2 text-[0.95rem] text-ink/75">
+            Custom product page with comparison table and AJAX cart.
+            Mobile-first rebuild.
+          </p>
+        </article>
+        <article class="border border-line rounded-md p-5">
+          <p class="eyebrow">Wellness brand — AU</p>
+          <p class="mt-2 text-[0.95rem] text-ink/75">
+            Figma-to-Shopify conversion, pixel-perfect, 90+ PageSpeed.
+          </p>
+        </article>
+        <article class="border border-line rounded-md p-5">
+          <p class="eyebrow">Portfolio site — SEO rebuild</p>
+          <p class="mt-2 text-[0.95rem] text-ink/75">
+            Technical SEO overhaul: canonicals, sitemap, structured data.
+          </p>
+        </article>
+      </div>
+      <a href="/portfolio/" class="btn-ghost mt-8 inline-block">All case studies</a>
+    </div>
+  </section>
+
+  <!-- SECTION 7 — About-in-brief -->
+  <section class="max-w-content mx-auto px-4 py-20 grid gap-8 sm:grid-cols-[auto_1fr] items-center">
+    <div class="w-32 h-32 rounded-full border-2 border-blueprint bg-white grid place-items-center text-ink/40 text-xs">
+      Photo
+    </div>
+    <div class="max-w-prose">
+      <h2 class="display text-2xl font-extrabold">Hi, I'm Monir.</h2>
+      <p class="mt-3 text-ink/75">
+        Shopify developer and designer for 6+ years. Also a mathematics
+        professor — which is why your store's numbers matter to me as much as
+        its design. I work with a small number of clients at a time so every
+        build gets done properly.
+      </p>
+      <a href="/about/" class="btn-ghost mt-3 inline-block">More about me</a>
+    </div>
+  </section>
+
+  <!-- SECTION 8 — Final CTA -->
+  <CTABand />
+</BaseLayout>

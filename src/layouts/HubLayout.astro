@@ -1,0 +1,75 @@
+---
+/** Tier 2 hub page layout: renders hub markdown + auto-lists its Tier 3/4 children. */
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CTABand from '../components/CTABand.astro';
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props { hub: CollectionEntry<'hubs'> }
+const { hub } = Astro.props;
+const { Content } = await render(hub);
+
+const children = (await getCollection('articles', ({ data }) => data.hub === hub.id && !data.draft))
+  .sort((a, b) => a.data.priority.localeCompare(b.data.priority));
+const services = children.filter((c) => c.data.tier === 3);
+const guides = children.filter((c) => c.data.tier === 4);
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: hub.data.title,
+  provider: { '@type': 'ProfessionalService', name: 'GetStoreBuilt' },
+  areaServed: ['US', 'GB', 'AU', 'CA'],
+};
+---
+
+<BaseLayout
+  title={hub.data.metaTitle ?? `${hub.data.title} | GetStoreBuilt`}
+  description={hub.data.description}
+  schema={serviceSchema}
+>
+  <div class="max-w-content mx-auto px-4 pt-8">
+    <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: hub.data.navLabel }]} />
+  </div>
+
+  <article class="max-w-content mx-auto px-4 py-10">
+    <h1 class="tick-rule text-4xl font-extrabold max-w-3xl">{hub.data.title}</h1>
+    <div class="prose-article mt-8 max-w-prose">
+      <Content />
+    </div>
+
+    {services.length > 0 && (
+      <section class="mt-14">
+        <h2 class="display text-2xl font-extrabold">Services in this area</h2>
+        <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+          {services.map((s) => (
+            <li>
+              <a href={`/${hub.id}/${s.id.split('/').pop()}/`}
+                 class="block border border-line bg-white rounded-md p-5 hover:border-blueprint">
+                <span class="font-bold text-blueprint">{s.data.title}</span>
+                <p class="mt-1 text-sm text-ink/70">{s.data.description}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {guides.length > 0 && (
+      <section class="mt-14">
+        <h2 class="display text-2xl font-extrabold">Guides & answers</h2>
+        <ul class="mt-6 space-y-3 max-w-prose">
+          {guides.map((g) => (
+            <li>
+              <a class="text-blueprint underline underline-offset-4 hover:text-blueprint-deep"
+                 href={`/${g.id}/`}>{g.data.title}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </article>
+
+  <CTABand />
+</BaseLayout>

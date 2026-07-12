@@ -1,0 +1,63 @@
+---
+/**
+ * SEO.astro — one component owns every <head> tag.
+ * Canonical is ALWAYS the trailing-slash absolute URL (learned the hard
+ * way on the www/non-www canonical conflict — never again).
+ */
+interface Props {
+  title: string;
+  description: string;
+  type?: 'website' | 'article';
+  image?: string;
+  noindex?: boolean;
+  schema?: object | object[];   // extra JSON-LD blocks per page
+}
+
+const {
+  title,
+  description,
+  type = 'website',
+  image = '/og-default.png',
+  noindex = false,
+  schema,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const imageURL = new URL(image, Astro.site).href;
+
+// Site-wide ProfessionalService schema (rendered once, on every page)
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'GetStoreBuilt',
+  url: Astro.site?.href,
+  description:
+    'Professional Shopify development services: store setup, migration, theme development, CRO and speed optimization for merchants in the US, UK, Australia and Canada.',
+  founder: { '@type': 'Person', name: 'Monir Hossain' },
+  areaServed: ['US', 'GB', 'AU', 'CA'],
+  priceRange: '$$',
+};
+
+const schemaBlocks = [orgSchema, ...(schema ? [schema].flat() : [])];
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{noindex && <meta name="robots" content="noindex, follow" />}
+
+<meta property="og:type" content={type} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={imageURL} />
+<meta property="og:site_name" content="GetStoreBuilt" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageURL} />
+
+{schemaBlocks.map((block) => (
+  <script type="application/ld+json" set:html={JSON.stringify(block)} />
+))}

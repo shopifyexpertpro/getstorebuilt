@@ -1,0 +1,25 @@
+---
+/**
+ * Catch-all route: renders every hub (Tier 2) and article (Tier 3/4)
+ * from the content collections at its blueprint slug.
+ *   hubs/shopify-migration.md                  -> /shopify-migration/
+ *   articles/shopify-migration/woocommerce.md  -> /shopify-migration/woocommerce/
+ *   articles/shopify-migration/woocommerce/how-long.md
+ *                                              -> /shopify-migration/woocommerce/how-long/
+ */
+import { getCollection } from 'astro:content';
+import HubLayout from '../layouts/HubLayout.astro';
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+
+export async function getStaticPaths() {
+  const hubs = await getCollection('hubs', ({ data }) => !data.draft);
+  const articles = await getCollection('articles', ({ data }) => !data.draft);
+  return [
+    ...hubs.map((hub) => ({ params: { slug: hub.id }, props: { kind: 'hub', entry: hub } })),
+    ...articles.map((a) => ({ params: { slug: a.id }, props: { kind: 'article', entry: a } })),
+  ];
+}
+const { kind, entry } = Astro.props;
+---
+
+{kind === 'hub' ? <HubLayout hub={entry} /> : <ArticleLayout article={entry} />}

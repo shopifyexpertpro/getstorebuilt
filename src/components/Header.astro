@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+const hubs = (await getCollection('hubs', ({ data }) => !data.draft))
+  .sort((a, b) => a.data.order - b.data.order);
+---
+
+<header class="border-b border-line bg-paper/95 sticky top-0 z-40 backdrop-blur">
+  <div class="max-w-content mx-auto flex items-center justify-between gap-6 px-4 py-3">
+    <a href="/" class="display text-xl font-extrabold tracking-tight">
+      Get<span class="text-blueprint">Store</span>Built<span class="text-amber">.</span>
+    </a>
+
+    <nav aria-label="Main">
+      <ul class="hidden lg:flex items-center gap-6 text-[0.95rem] font-medium">
+        <li class="relative group">
+          <button class="hover:text-blueprint py-2" aria-expanded="false">Services ▾</button>
+          <ul class="absolute left-0 top-full hidden group-hover:block group-focus-within:block bg-white border border-line rounded shadow-lg min-w-64 py-2">
+            {hubs.map((hub) => (
+              <li>
+                <a class="block px-4 py-2 hover:bg-paper hover:text-blueprint" href={`/${hub.id}/`}>
+                  {hub.data.navLabel}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </li>
+        <li><a class="hover:text-blueprint" href="/portfolio/">Work</a></li>
+        <li><a class="hover:text-blueprint" href="/about/">About</a></li>
+        <li><a class="hover:text-blueprint" href="/contact/">Contact</a></li>
+      </ul>
+    </nav>
+
+    <a href="/free-shopify-store-audit/" class="btn-primary !py-2 !px-4 text-sm whitespace-nowrap">
+      Free store audit
+    </a>
+  </div>
+</header>
